@@ -2,7 +2,7 @@
 
 A front-end prototype that shows how barangay staff and residents would manage resident records and request barangay documents. It has no database or backend. All forms, statuses and actions are simulated, and all data is fictional.
 
-## Members
+## GROUP 6 - Members
 1. Baldogo, Chris Juztine A.
 2. Diego, Khem S.
 3. San Antonio, Reymon John S.
