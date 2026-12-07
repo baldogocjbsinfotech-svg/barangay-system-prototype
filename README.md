@@ -14,7 +14,7 @@ BSIT-3B
 
 ## How to open
 1. On GitHub, click **Code > Download ZIP**, then unzip the file (or clone the repository).
-2. Open `index.html` in a web browser (double-click the file).
+2. Open the unzipped folder and double-click `index.html` to open it in a web browser.
 
 No server, database or installation is needed. An internet connection is only used to load the Public Sans font; the prototype still works without it.
 
