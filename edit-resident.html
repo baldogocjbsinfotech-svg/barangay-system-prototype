@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/style.css">
+
+    <title>Lungsod ng Kabayanihan | Barangay Management System</title>
+</head>
+
+<body data-page="residents.html" data-title="Edit Resident">
+    <main>
+        <form class="box" id="f">
+            <div class="grid" id="fields"></div>
+
+            <div class="row">
+                <button class="btn">Save changes</button>
+                <a class="btn light" id="back">Cancel</a>
+            </div>
+        </form>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        const resident = current();
+
+        fields.innerHTML = formFields(resident);
+        back.href = "resident-profile.html?id=" + resident.id;
+
+        f.onsubmit = (event) => {
+            event.preventDefault();
+
+            toast("Changes saved");
+            setTimeout(() => {
+                location.href = back.href;
+            }, 1200);
+        };
+    </script>
+</body>
+</html>

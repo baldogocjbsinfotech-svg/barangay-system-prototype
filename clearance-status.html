@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/style.css">
+
+    <title>Lungsod ng Kabayanihan | Barangay Management System</title>
+</head>
+
+<body data-page="clearance-status.html" data-title="Document Status">
+    <main>
+        <div class="box" id="detail" hidden>
+            <h3 id="dt"></h3>
+            <ul class="steps" id="steps"></ul>
+            <p class="note" id="dn"></p>
+
+            <div class="row">
+                <button class="btn gold" id="adv">Staff: move to next step</button>
+                <a class="btn light" href="clearance-status.html">View all requests</a>
+            </div>
+        </div>
+
+        <div class="box">
+            <h3>All document requests</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Document</th>
+                        <th>Resident</th>
+                        <th>Purpose</th>
+                        <th>Copies</th>
+                        <th>Pickup date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tb"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        const params = new URLSearchParams(location.search);
+
+        // A request just submitted from the form appears at the top as "Submitted".
+        const rows = [...clearances];
+
+        if (params.get("ref") && !rows.find((item) => item.ref === params.get("ref"))) {
+            rows.unshift({
+                ref: params.get("ref"),
+                resident: params.get("name") || "Sample Resident",
+                purpose: params.get("purpose") || "Employment",
+                type: params.get("type") || "Barangay Clearance",
+                copies: 1,
+                pickup: "To be confirmed",
+                status: "Submitted"
+            });
+        }
+
+        const nameOf = (item) => residentName(item.resident);
+
+        tb.innerHTML = rows.map((item) => `
+            <tr>
+                <td><b>${item.ref}</b></td>
+                <td>${item.type}</td>
+                <td>${nameOf(item)}</td>
+                <td>${item.purpose}</td>
+                <td>${item.copies}</td>
+                <td>${item.pickup}</td>
+                <td>${statusTag(item.status)}</td>
+                <td class="act"><a href="clearance-status.html?ref=${item.ref}${item.pickup === "To be confirmed" ? "&name=" + encodeURIComponent(nameOf(item)) + "&purpose=" + encodeURIComponent(item.purpose) + "&type=" + encodeURIComponent(item.type) : ""}">Track</a></td>
+            </tr>
+        `).join("");
+
+        const selected = rows.find((item) => item.ref === params.get("ref"));
+
+        if (selected) {
+            let step = CLEARANCE_STEPS.indexOf(selected.status);
+
+            const notes = [
+                "Your request was received and is waiting for staff review.",
+                "Staff are checking the resident record and purpose.",
+                "Your document is ready. Bring a valid ID to the barangay hall.",
+                "This document has been released to the resident."
+            ];
+
+            const drawSteps = () => {
+                dt.textContent = `${selected.ref} - ${selected.type} - ${nameOf(selected)} (${selected.purpose})`;
+
+                steps.innerHTML = CLEARANCE_STEPS.map((label, index) => `
+                    <li class="${index < step ? "done" : index === step ? "now" : ""}">${label}</li>
+                `).join("");
+
+                dn.textContent = notes[step];
+                adv.hidden = step === CLEARANCE_STEPS.length - 1;
+            };
+
+            adv.onclick = () => {
+                step += 1;
+                drawSteps();
+                toast("Status updated (simulated)");
+            };
+
+            detail.hidden = false;
+            drawSteps();
+        }
+    </script>
+</body>
+</html>

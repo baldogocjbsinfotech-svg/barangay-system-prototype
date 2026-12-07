@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/style.css">
+
+    <title>Lungsod ng Kabayanihan | Barangay Management System</title>
+</head>
+
+<body data-page="add-resident.html" data-title="Add Resident">
+    <main>
+        <form class="box" id="f">
+            <div class="grid" id="fields"></div>
+
+            <div class="row">
+                <button class="btn">Save resident</button>
+                <a class="btn light" href="residents.html">Cancel</a>
+            </div>
+        </form>
+
+        <div class="box ok-box" id="done" hidden>
+            <h3>Resident added</h3>
+
+            <p>
+                <b id="nm"></b> was registered with ID <b>R-013</b>.
+            </p>
+
+            <div class="row">
+                <a class="btn" href="residents.html">View all residents</a>
+                <a class="btn light" href="add-resident.html">Add another</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        fields.innerHTML = formFields();
+
+        f.onsubmit = (event) => {
+            event.preventDefault();
+
+            nm.textContent = f.name.value;
+            f.hidden = true;
+            done.hidden = false;
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/style.css">
+
+    <title>Lungsod ng Kabayanihan | Barangay Management System</title>
+</head>
+
+<body data-page="residents.html" data-title="Resident Profile">
+    <main>
+        <div class="box">
+            <dl id="d"></dl>
+
+            <div class="row">
+                <a class="btn" id="ed">Edit</a>
+                <button class="btn red" id="rm">Delete</button>
+                <a class="btn light" href="residents.html">Back to list</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        const resident = current();
+
+        const details = [
+            ["Resident ID", resident.id],
+            ["Full name", resident.name],
+            ["Age", age(resident.birth) + " years old (" + resident.birth + ")"],
+            ["Sex", resident.sex],
+            ["Civil status", resident.civil],
+            ["Zone", resident.zone],
+            ["Address", resident.address],
+            ["Contact", resident.contact],
+            ["Special group", resident.group],
+            ["Status", resident.status]
+        ];
+
+        d.innerHTML = details
+            .map(([label, value]) => `<dt>${label}</dt><dd>${value}</dd>`)
+            .join("");
+
+        ed.href = "edit-resident.html?id=" + resident.id;
+
+        rm.onclick = () => {
+            askDelete(resident.name, () => {
+                toast("Resident deleted");
+
+                setTimeout(() => {
+                    location.href = "residents.html";
+                }, 1200);
+            });
+        };
+    </script>
+</body>
+</html>

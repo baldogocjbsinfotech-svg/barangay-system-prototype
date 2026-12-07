@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/style.css">
+
+    <title>Lungsod ng Kabayanihan | Barangay Management System</title>
+</head>
+
+<body data-page="residents.html" data-title="Residents">
+    <main>
+        <div class="box">
+            <div class="bar">
+                <input id="s" placeholder="Search by name or ID">
+
+                <select id="pf">
+                    <option value="">All zones</option>
+                    <option>Zone 1</option>
+                    <option>Zone 2</option>
+                    <option>Zone 3</option>
+                    <option>Zone 4</option>
+                </select>
+
+                <a class="btn gold" href="add-resident.html">Add resident</a>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Zone</th>
+                        <th>Group</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tb"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        let list = [...residents];
+
+        function draw() {
+            const query = s.value.toLowerCase();
+            const selectedZone = pf.value;
+
+            const rows = list.filter((resident) => {
+                const matchesSearch = (resident.name + resident.id)
+                    .toLowerCase()
+                    .includes(query);
+
+                const matchesZone = !selectedZone || resident.zone === selectedZone;
+
+                return matchesSearch && matchesZone;
+            });
+
+            tb.innerHTML = rows.map((resident) => `
+                <tr>
+                    <td>${resident.id}</td>
+                    <td>
+                        <span class="namecell">
+                            ${avatar(resident.name)}
+                            <span>${resident.name}</span>
+                        </span>
+                    </td>
+                    <td>${age(resident.birth)}</td>
+                    <td>${chip(resident.zone)}</td>
+                    <td>${resident.group}</td>
+                    <td>
+                        <span class="tag ${resident.status === "Active" ? "ok" : "off"}">
+                            ${resident.status}
+                        </span>
+                    </td>
+                    <td class="act">
+                        <a href="resident-profile.html?id=${resident.id}">View</a>
+                        <a href="edit-resident.html?id=${resident.id}">Edit</a>
+                        <a href="#" class="del" data-id="${resident.id}">Delete</a>
+                    </td>
+                </tr>
+            `).join("") || `
+                <tr>
+                    <td colspan="7">No residents found. Try another name or zone.</td>
+                </tr>
+            `;
+        }
+
+        s.oninput = pf.onchange = draw;
+
+        tb.onclick = (event) => {
+            if (!event.target.classList.contains("del")) {
+                return;
+            }
+
+            event.preventDefault();
+
+            const resident = list.find((item) => item.id === event.target.dataset.id);
+
+            askDelete(resident.name, () => {
+                list = list.filter((item) => item !== resident);
+                draw();
+                toast("Resident deleted");
+            });
+        };
+
+        draw();
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/style.css">
+
+    <title>Lungsod ng Kabayanihan | Barangay Management System</title>
+</head>
+
+<body data-page="index.html" data-title="Dashboard">
+    <main>
+        <div class="welcome">
+            <h3 id="greet"></h3>
+            <p id="today"></p>
+        </div>
+
+        <div class="stats" id="stats"></div>
+
+        <br>
+
+        <div class="box">
+            <h3>Residents per zone</h3>
+            <div id="bars"></div>
+        </div>
+
+        <div class="box">
+            <h3>Recently registered residents</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Zone</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="recent"></tbody>
+            </table>
+
+            <div class="row">
+                <a class="btn gold" href="add-resident.html">Add resident</a>
+                <a class="btn light" href="residents.html">View all residents</a>
+                <a class="btn light" href="clearance-request.html">Request document</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        greet.textContent = greeting() + ", Ana!";
+        today.textContent = todayText() + ". Here is your barangay at a glance.";
+
+        const countResidents = (filter) => residents.filter(filter).length;
+
+        ["Zone 1", "Zone 2", "Zone 3", "Zone 4"].forEach((zone) => {
+            const total = countResidents((resident) => resident.zone === zone);
+            const percent = (total / residents.length) * 100;
+
+            bars.innerHTML += `
+                <div class="barrow">
+                    <span>${zone}</span>
+                    <div class="track">
+                        <div class="fill c${zone.slice(-1)}" style="width:${percent}%"></div>
+                    </div>
+                    <b>${total}</b>
+                </div>
+            `;
+        });
+
+        stats.innerHTML = [
+            ["Total residents", residents.length],
+            ["Active", countResidents((resident) => resident.status === "Active")],
+            ["Senior citizens", countResidents((resident) => resident.group === "Senior Citizen")],
+            ["PWD", countResidents((resident) => resident.group === "PWD")]
+        ]
+            .map(([label, total]) => `
+                <div class="box">
+                    ${label}
+                    <b>${total}</b>
+                </div>
+            `)
+            .join("");
+
+        recent.innerHTML = residents
+            .slice(-4)
+            .reverse()
+            .map((resident) => `
+                <tr>
+                    <td>${resident.id}</td>
+                    <td>
+                        <span class="namecell">
+                            ${avatar(resident.name)}
+                            <a href="resident-profile.html?id=${resident.id}">
+                                ${resident.name}
+                            </a>
+                        </span>
+                    </td>
+                    <td>${chip(resident.zone)}</td>
+                    <td>${resident.status}</td>
+                </tr>
+            `)
+            .join("");
+    </script>
+</body>
+</html>

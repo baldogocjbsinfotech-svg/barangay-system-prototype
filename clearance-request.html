@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/style.css">
+
+    <title>Lungsod ng Kabayanihan | Barangay Management System</title>
+</head>
+
+<body data-page="clearance-request.html" data-title="Request Barangay Document">
+    <main>
+        <form class="box" id="f">
+            <div class="grid">
+                <div class="full">
+                    <label>Document type</label>
+                    <select name="type" id="type">
+                        <option>Barangay Clearance</option>
+                        <option>Certificate of Indigency</option>
+                    </select>
+                </div>
+
+                <div class="full">
+                    <label>Resident</label>
+                    <select name="resident" id="who"></select>
+                </div>
+
+                <div>
+                    <label>Purpose</label>
+                    <select name="purpose" id="purpose"></select>
+                </div>
+
+                <div>
+                    <label>Number of copies</label>
+                    <input type="number" name="copies" min="1" max="5" value="1" required>
+                </div>
+
+                <div>
+                    <label>Preferred pickup date</label>
+                    <input type="date" name="pickup" required>
+                </div>
+
+                <div class="full" id="income-box" hidden>
+                    <label>Estimated monthly household income (sample field)</label>
+                    <select name="income">
+                        <option>Below PHP 10,000</option>
+                        <option>PHP 10,000 - 15,000</option>
+                        <option>Above PHP 15,000</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Processing fee</label>
+                    <input id="fee" disabled>
+                </div>
+            </div>
+
+            <div class="row">
+                <button class="btn">Submit request</button>
+                <a class="btn light" href="index.html">Cancel</a>
+            </div>
+        </form>
+
+        <div class="box ok-box" id="done" hidden>
+            <h3>Request submitted</h3>
+
+            <p>
+                A <b id="dtype"></b> request for <b id="nm"></b> was received.
+                Your reference number is <b id="rf"></b>.
+            </p>
+
+            <p class="note">Sample confirmation only. Nothing is saved in this prototype.</p>
+
+            <div class="row">
+                <a class="btn" id="track">Track this request</a>
+                <a class="btn light" href="clearance-request.html">New request</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        who.innerHTML = residents
+            .filter((resident) => resident.status === "Active")
+            .map((resident) => `<option value="${resident.id}">${resident.name} (${resident.id})</option>`)
+            .join("");
+
+        const refreshType = () => {
+            const info = DOC_TYPES[type.value];
+
+            purpose.innerHTML = info.purposes.map((item) => `<option>${item}</option>`).join("");
+            fee.value = info.fee;
+            document.getElementById("income-box").hidden = type.value !== "Certificate of Indigency";
+        };
+
+        type.onchange = refreshType;
+        refreshType();
+
+        f.pickup.min = new Date().toISOString().slice(0, 10);
+
+        f.onsubmit = (event) => {
+            event.preventDefault();
+
+            const prefix = DOC_TYPES[f.type.value].prefix;
+            const count = clearances.filter((item) => item.ref.startsWith(prefix)).length + 1;
+            const ref = prefix + "-2026-" + String(count).padStart(3, "0");
+
+            nm.textContent = residentName(f.resident.value);
+            dtype.textContent = f.type.value;
+            rf.textContent = ref;
+            track.href = `clearance-status.html?ref=${ref}&name=${encodeURIComponent(nm.textContent)}&purpose=${encodeURIComponent(f.purpose.value)}&type=${encodeURIComponent(f.type.value)}`;
+
+            f.hidden = true;
+            done.hidden = false;
+        };
+    </script>
+</body>
+</html>
