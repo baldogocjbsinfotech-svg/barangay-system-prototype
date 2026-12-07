@@ -13,7 +13,7 @@ A front-end prototype that shows how barangay staff and residents would manage r
 BSIT-3B
 
 ## How to open
-1. Download or clone this repository.
+1. On GitHub, click **Code > Download ZIP**, then unzip the file (or clone the repository).
 2. Open `index.html` in a web browser (double-click the file).
 
 No server, database or installation is needed. An internet connection is only used to load the Public Sans font; the prototype still works without it.
