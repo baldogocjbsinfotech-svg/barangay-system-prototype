@@ -7,7 +7,7 @@ A front-end prototype that shows how barangay staff and residents would manage r
 2. Diego, Khem S.
 3. San Antonio, Reymon John S.
 4. Santiago, Juvelyn A.
-5. Sarmineto, Paolo B.
+5. Sarmiento, Paolo B.
 
 ## Section
 BSIT-3B
